@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .arrow::before{
+            content: "\25B6";
+            color: #000;
+            
+        }
+        .more{
+            display: none;
+        }
+        .arrow-down::before{
+            transform: rotate(-270deg);
+
+        }
+        .show {
+            display: block;
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <ul id="ice-creams">
+            <li><span class="arrow flavours">ice-creams </span>
+                <ul class="more">
+                    <li><span class="arrow flavours">Chocolate </span>
+                        <ul class="more">
+                            <li>cone</li>
+                            <li>choco-cone</li>
+                            <li>cupcake</li>
+                        </ul>
+                    </li>
+                    <li><span class="arrow flavours">Stawberry </span>
+                        <ul class="more">
+                            <li>cream</li>
+                            <li>Dryfruits</li>
+                            <li>Mango flavours</li>
+                        </ul>
+                    </li>
+                    <li><span class="arrow flavours">Juices </span>
+                        <ul class="more">
+                            <li>pineapple</li>
+                            <li>bannana</li>
+                            <li>Orange</li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+        </ul>
+    </div>
+    <script>
+        let toggler = document.getElementsByClassName("arrow")
+        
+        for(let i = 0 ; i < toggler.length ; i++){
+            toggler[i].addEventListener("click", function(){
+
+                this.parentElement.querySelector(".more").classList.toggle("show")
+                this.classList.toggle("arrow-down")
+
+            })
+        }
+    </script>
+</body>
+</html>
